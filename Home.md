@@ -7,6 +7,7 @@
 
 Présentation de l’infrastructure réseau
 Le réseau étudié est composé des éléments suivants :
+
 - un serveur DHCP basé sur le service dhcpd ;
 - un serveur DNS resolver chargé de la résolution de noms ;
 - un serveur DNS faisant autorité (NS) pour le domaine interne ;
