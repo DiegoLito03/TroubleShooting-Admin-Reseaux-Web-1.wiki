@@ -92,7 +92,9 @@ Cela indique que le blog est bien fonctionnel, mais qu’il n’est accessible q
 
 ## 3. Identification et description du problème 
 
-Le problème constaté est que le résolveur refuse les requêtes envoyées par les clients. Il semble en effet qu’il n’accepte pas les demandes provenant de la plage d’adresses IP utilisée par la machine.
+Les différents tests réalisés montrent que le site blog.woodytoys.lab n’est accessible qu’en précisant explicitement le port 8000 dans l’URL.
+Lors d’un accès via le port HTTP standard (port 80), le serveur affiche systématiquement le contenu du site principal www.woodytoys.lab
+, ce qui ne correspond pas au comportement attendu.
 
 ## 4. Proposition de solution 
 
