@@ -12,9 +12,12 @@ Le réseau étudié est composé des éléments suivants :
 - un serveur web identifié sous le nom www ;)
 - deux postes clients configurés en DHCP : Direction et Atelier.
 
-<img width="720" height="91" alt="googleee" src="https://github.com/user-attachments/assets/7f853599-0168-45cd-b906-154347696984" />
+<img width="132" height="336" alt="clients" src="https://github.com/user-attachments/assets/9c1b55b7-0c5d-4579-9bfb-9f7c7fe882fd" />
 
- 
+<img width="151" height="575" alt="servers" src="https://github.com/user-attachments/assets/d1fb6adf-6962-4cfb-b842-db454fe00ca3" />
+
+
+
 ## 2. Collecte des symptômes
 
 Depuis le pc Direction je fais un ping 8.8.8.8 pour verifier une fausse connectivité internet visible sur la trame Wireshark puis je fais un ping google pour voir directement les erreurs dans la trame. Je recois un refus du google et je regarde l'adresse du pc Direction : 192.168.0.12
