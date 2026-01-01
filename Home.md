@@ -32,9 +32,22 @@ Ce comportement indique une anomalie dans la configuration du service, susceptib
 
 ## 2. Collecte des symptômes
 
-Depuis le pc Direction je fais un ping 8.8.8.8 pour verifier une fausse connectivité internet visible sur la trame Wireshark puis je fais un ping google pour voir directement les erreurs dans la trame. Je recois un refus du google et je regarde l'adresse du pc Direction : 192.168.0.12
+La commande ip a permet de constater que le poste reçoit correctement une adresse IP appartenant au réseau 192.168.0.0/24.
+Cela confirme que le serveur DHCP est opérationnel et que la configuration réseau de base du client est correcte.
 
-<img width="991" height="270" alt="wireshark" src="https://github.com/user-attachments/assets/69892334-5530-429d-bcd9-95ef3ef78be7" />
+<img width="804" height="362" alt="dhcpValideee" src="https://github.com/user-attachments/assets/777c8b6c-1c1a-4a35-be18-9d9557e04ac8" />
+
+Le service DHCP fonctionne normalement.
+
+
+Un test de résolution de noms est réalisé depuis le poste Direction à l’aide de la commande ping www.woodytoys.lab.
+
+<img width="775" height="221" alt="image" src="https://github.com/user-attachments/assets/83964947-3c7b-4058-8fbe-9aa7d6645559" />
+
+Le nom de domaine est correctement résolu vers l’adresse IP 192.168.0.4, et les réponses ICMP sont reçues sans perte de paquets.
+Cela démontre que le serveur DNS est fonctionnel et que la résolution de noms s’effectue correctement pour le site principal.
+
+
 
 ### Liste des outils :
 
