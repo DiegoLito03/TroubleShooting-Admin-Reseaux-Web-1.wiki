@@ -16,6 +16,13 @@ Le réseau étudié est composé des éléments suivants :
 
 <img width="151" height="575" alt="servers" src="https://github.com/user-attachments/assets/d1fb6adf-6962-4cfb-b842-db454fe00ca3" />
 
+Contexte de l’intervention
+L’entreprise Woodytoys a signalé un dysfonctionnement sur son infrastructure web.
+Depuis une opération de maintenance récente, réalisée par un stagiaire, le comportement du serveur web est devenu instable et ne correspond plus à la configuration attendue.
+
+Le serveur web héberge deux sites distincts :
+- www.woodytoys.lab , correspondant au site principal de l’entreprise
+- blog.woodytoys.lab, dédié au blog
 
 
 ## 2. Collecte des symptômes
