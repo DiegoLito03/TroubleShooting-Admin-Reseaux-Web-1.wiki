@@ -48,15 +48,46 @@ Un test de résolution de noms est réalisé depuis le poste Direction à l’ai
 Le nom de domaine est correctement résolu vers l’adresse IP 192.168.0.4, et les réponses ICMP sont reçues sans perte de paquets.
 Cela démontre que le serveur DNS est fonctionnel et que la résolution de noms s’effectue correctement pour le site principal.
 
+---
 
+La page d’accueil du site principal s’affiche correctement lorseque nous faisons links http://www.woodytoys.lab
+
+<img width="902" height="212" alt="image" src="https://github.com/user-attachments/assets/dd788ca0-5d1d-41e0-a159-650c24647677" />
+
+Mais lorsque nous essayons de lancer la page blog avec links http://blog.woodytoys.lab , c'est a nouveau la page d'acceuil qui est recue.
+
+<img width="902" height="212" alt="image" src="https://github.com/user-attachments/assets/dd788ca0-5d1d-41e0-a159-650c24647677" />
+
+---
+
+Une vérification des ports en écoute sur le serveur web est réalisée à l’aide de la commande netstat.
+
+<img width="868" height="144" alt="image" src="https://github.com/user-attachments/assets/672524af-59cc-4fc2-92bb-90a368f48943" />
+
+Nous pouvons voir que;
+- le port 80 (HTTP standard) est en écoute
+- le port 8000 est également ouvert
+
+Le port 8000 n’étant pas destiné à un accès utilisateur classique
+ 
+---
+
+Un dernier test est effectué en accédant explicitement au blog via le port 8000 : links http://blog.woodytoys.lab:8000
+
+<img width="887" height="181" alt="image" src="https://github.com/user-attachments/assets/747da878-c795-4028-945b-e771bbca196d" />
+
+Dans ce cas, le contenu du blog s’affiche correctement.
+Cela indique que le blog est bien fonctionnel, mais qu’il n’est accessible que via un port spécifique, ce qui n’est pas acceptable pour un utilisateur final.
 
 ### Liste des outils :
 
 - Wireshark,
+- ip a,
+- links,
 - netstat,
 - named -g, 
 - ping, 
-- traceroute
+- logs apache
 
 
 ## 3. Identification et description du problème 
