@@ -24,6 +24,11 @@ Le serveur web héberge deux sites distincts :
 - www.woodytoys.lab , correspondant au site principal de l’entreprise
 - blog.woodytoys.lab, dédié au blog
 
+Problème observé
+Lors de l’accès à l’adresse blog.woodytoys.lab, le contenu affiché est celui du site principal (www.woodytoys.lab
+) au lieu du blog attendu.
+Ce comportement indique une anomalie dans la configuration du service, susceptible d’être liée à la configuration du serveur web.
+
 
 ## 2. Collecte des symptômes
 
