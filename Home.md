@@ -81,7 +81,6 @@ Cela indique que le blog est bien fonctionnel, mais qu’il n’est accessible q
 
 ### Liste des outils :
 
-- Wireshark,
 - ip a,
 - links,
 - netstat,
@@ -98,14 +97,23 @@ Lors d’un accès via le port HTTP standard (port 80), le serveur affiche syst�
 
 ## 4. Proposition de solution 
 
-Nous devons modifier le range pour que notre resolveur accepte toutes nos requêtes client DNS dans /etc/bind/named.conf 
+Principe de la correction
+Afin de permettre un accès normal au blog via son nom de domaine (blog.woodytoys.lab) sans devoir spécifier un port particulier, il est nécessaire de corriger la configuration du serveur web Apache.
+La solution consiste à abandonner la virtualisation par port et à mettre en place une virtualisation par nom sur le port HTTP standard (port 80).
 
-<img width="404" height="133" alt="nanoe" src="https://github.com/user-attachments/assets/b773a11a-6218-4678-be41-996fed27fdbc" />
+<img width="458" height="487" alt="image" src="https://github.com/user-attachments/assets/73cb7b1e-0395-4c51-9b02-7743c849e945" />
 
-Notre client DNS a l'Ip 192.168.0.12 il en fait donc pas partie des Ip dans le range , Nous modifions le named.conf en .0 pour donner l'acces a la range necessaire pour notre client DNS.
+## 5. Verification de la solution 
 
-<img width="405" height="132" alt="nanoo" src="https://github.com/user-attachments/assets/c21f6571-ac46-472e-8ec4-8332e211f7f9" />
+on reecrit links http://blog.woodytoys.lab et nous pouvons alors voir que le blog se lance:
 
-Finalement pour verifier que cela marche nous faisons un ping a www.woodytoys.lab et nous pouvons voir que les paquets sont biens recus et reenvoyés correctement sans aucune erreur .
+<img width="887" height="181" alt="image" src="https://github.com/user-attachments/assets/747da878-c795-4028-945b-e771bbca196d" />
 
-<img width="1100" height="606" alt="woodyToys" src="https://github.com/user-attachments/assets/c2f7cb37-f744-4bdf-a788-35e711c5390d" />
+sans devoir préciser de port supplémentaire.
+Le site principal et le blog sont désormais correctement servis sur le port HTTP standard, chacun étant identifié par son nom de domaine respectif.
+
+Conclusion ,
+La solution proposée permet de rétablir un fonctionnement conforme aux bonnes pratiques de configuration web.
+Elle améliore l’accessibilité du blog pour les utilisateurs finaux et assure une séparation correcte des sites hébergés sur le serveur Apache.
+
+
