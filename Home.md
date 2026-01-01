@@ -39,6 +39,7 @@ Cela confirme que le serveur DHCP est opérationnel et que la configuration rés
 
 Le service DHCP fonctionne normalement.
 
+---
 
 Un test de résolution de noms est réalisé depuis le poste Direction à l’aide de la commande ping www.woodytoys.lab.
 
