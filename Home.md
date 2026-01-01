@@ -1,2 +1,46 @@
-[Welcome to the TroubleShooting-Admin-Reseaux-Web-1 wiki!](https://github.com/EphecLLN/template-rapport-troubleshooting.wiki.git)
-# # ## ### [text](url)
+# TroubleShooting 1
+- Auteur(s) : _**Diego Ducamp**_
+- Date : **26-11-25**
+
+Note : Si vous utilisez une IAG pour autre chose que la correction orthographique ou la formulation (ex : rédaction, aide à la résolution de problème, ...), vous devez insérer à la fin de votre rapport un compte-rendu de cet usage (ex : prompts + réponses).  
+
+
+## 1. Bug Report
+
+Probleme sur reseau local d'entreprise, lorse qu'on essaye de ping www.google.com on tombe sur un message d'erreur:
+
+<img width="720" height="91" alt="googleee" src="https://github.com/user-attachments/assets/7f853599-0168-45cd-b906-154347696984" />
+
+ 
+## 2. Collecte des symptômes
+
+Depuis le pc Direction je fais un ping 8.8.8.8 pour verifier une fausse connectivité internet visible sur la trame Wireshark puis je fais un ping google pour voir directement les erreurs dans la trame. Je recois un refus du google et je regarde l'adresse du pc Direction : 192.168.0.12
+
+<img width="991" height="270" alt="wireshark" src="https://github.com/user-attachments/assets/69892334-5530-429d-bcd9-95ef3ef78be7" />
+
+### Liste des outils :
+
+- Wireshark,
+- netstat,
+- named -g, 
+- ping, 
+- traceroute
+
+
+## 3. Identification et description du problème 
+
+Le problème constaté est que le résolveur refuse les requêtes envoyées par les clients. Il semble en effet qu’il n’accepte pas les demandes provenant de la plage d’adresses IP utilisée par la machine.
+
+## 4. Proposition de solution 
+
+Nous devons modifier le range pour que notre resolveur accepte toutes nos requêtes client DNS dans /etc/bind/named.conf 
+
+<img width="404" height="133" alt="nanoe" src="https://github.com/user-attachments/assets/b773a11a-6218-4678-be41-996fed27fdbc" />
+
+Notre client DNS a l'Ip 192.168.0.12 il en fait donc pas partie des Ip dans le range , Nous modifions le named.conf en .0 pour donner l'acces a la range necessaire pour notre client DNS.
+
+<img width="405" height="132" alt="nanoo" src="https://github.com/user-attachments/assets/c21f6571-ac46-472e-8ec4-8332e211f7f9" />
+
+Finalement pour verifier que cela marche nous faisons un ping a www.woodytoys.lab et nous pouvons voir que les paquets sont biens recus et reenvoyés correctement sans aucune erreur .
+
+<img width="1100" height="606" alt="woodyToys" src="https://github.com/user-attachments/assets/c2f7cb37-f744-4bdf-a788-35e711c5390d" />
