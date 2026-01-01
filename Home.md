@@ -2,12 +2,16 @@
 - Auteur(s) : _**Diego Ducamp**_
 - Date : **01-01-26**
 
-Note : Si vous utilisez une IAG pour autre chose que la correction orthographique ou la formulation (ex : rédaction, aide à la résolution de problème, ...), vous devez insérer à la fin de votre rapport un compte-rendu de cet usage (ex : prompts + réponses).  
-
 
 ## 1. Bug Report
 
-Probleme sur reseau local d'entreprise, lorse qu'on essaye de ping www.google.com on tombe sur un message d'erreur:
+Présentation de l’infrastructure réseau
+Le réseau étudié est composé des éléments suivants :
+- un serveur DHCP basé sur le service dhcpd ;
+- un serveur DNS resolver chargé de la résolution de noms ;
+- un serveur DNS faisant autorité (NS) pour le domaine interne ;
+- un serveur web identifié sous le nom www ;)
+- deux postes clients configurés en DHCP : Direction et Atelier.
 
 <img width="720" height="91" alt="googleee" src="https://github.com/user-attachments/assets/7f853599-0168-45cd-b906-154347696984" />
 
